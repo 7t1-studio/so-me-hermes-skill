@@ -39,7 +39,7 @@ so-me posts:create --platform TWITTER \
 
 ### If the platform does not support the comment
 
-A first comment on TikTok, Pinterest or Reddit is **not** an error. The post publishes
+A first comment on TikTok, Pinterest or Dev.to is **not** an error. The post publishes
 without it and the response carries:
 
 ```json
@@ -63,7 +63,7 @@ the creator may choose one. Never guess it.
 
 ```bash
 # 1. Validate the clip BEFORE posting, because the agent generated it
-curl -s -H "X-API-Key: $SOMESTUDIO_API_KEY" -H 'Content-Type: application/json' \
+curl -s -H "X-API-Key: $SOME_API_KEY" -H 'Content-Type: application/json' \
   -X POST https://api.so-me.studio/v1/media/validate \
   -d '{"fileIds":["<file-uuid>"],"targets":[{"socialMedia":"TIKTOK","postType":"VIDEO"}]}'
 ```

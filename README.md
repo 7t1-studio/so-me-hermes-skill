@@ -1,49 +1,54 @@
-# so-me.studio Hermes Agent skill (registry tap)
+# Social media studio skill for AI agents
 
-The published skill bundle for [Hermes Agent](https://hermes-agent.nousresearch.com/) — drives the [@so-me/cli](https://www.npmjs.com/package/@so-me/cli) binary against your so-me.studio workspace to schedule posts, manage your inbox, generate AI captions/images/videos, and query analytics across 12 social platforms.
+An [Agent Skill](https://agentskills.io) that lets your AI agent work in your
+[Social media studio](https://so-me.studio) workspace: schedule and publish posts, keep drafts, upload
+media, answer messages and comments, and read analytics on your connected social accounts.
 
 ## Install
 
-End users register this repo as a Hermes Agent skill source ("tap") and install the skill:
+```bash
+npx skills add 7t1-studio/so-me-hermes-skill
+```
+
+The command asks which of your agents should get the skill. Claude Code, Codex, Cursor, Gemini CLI,
+GitHub Copilot, Kimi Code, OpenCode, Goose, Qwen Code and dozens of others are on its list.
+
+[Hermes Agent](https://hermes-agent.nousresearch.com/) has a command of its own:
 
 ```bash
-hermes skills tap add 7t1-studio/so-me-hermes-skill
-hermes skills install so-me-studio
+hermes skills install 7t1-studio/so-me-hermes-skill/so-me-studio
 ```
 
-Hermes will prompt for `SOMESTUDIO_API_KEY` during install (generate one at https://app.so-me.studio/settings/api-keys).
+## What you need
 
-You also need the `@so-me/cli` binary on PATH — install via the [npm package page](https://www.npmjs.com/package/@so-me/cli).
+- A Social media studio account on a paid plan or its 7-day trial ([pricing](https://so-me.studio/pricing)),
+  with your social accounts connected at https://app.so-me.studio/accounts.
+- One of these:
+  - our MCP server connected in your agent, `https://api.so-me.studio/mcp/assistant`
+    ([steps for each app](https://docs.so-me.studio/mcp/overview)), or
+  - the command line tool and an API key from
+    [Settings › API](https://app.so-me.studio/settings?tab=api):
 
-## Repo layout
+    ```bash
+    npm install -g @social-media-scheduler/cli
+    export SOME_API_KEY=sk_live_...
+    ```
 
-This repo follows the Hermes Agent tap convention:
+## Try it
+
+- "Which social accounts do I have connected?"
+- "Schedule this for my LinkedIn Page on Monday at 9:00: …"
+- "Turn this blog post into a five-part thread and save it as a draft."
+- "What is waiting in my inbox?"
+
+## What is in here
 
 ```
-skills/
-└── so-me-studio/
-    ├── SKILL.md          hand-authored skill body
-    ├── tools.md          auto-generated 143-command catalogue
-    └── examples/         3 worked transcripts
+skills/so-me-studio/
+├── SKILL.md      what the agent reads
+├── tools.md      the list of tools
+└── examples/     four worked examples
 ```
 
-## Source
-
-Mirrored from the so-me.studio monorepo: https://github.com/7t1-studio/schedular-app/tree/main/apps/agent-kits/hermes-skill
-
-The hand-authored `SKILL.md` and `examples/` are the same body shipped in our [OpenClaw bundle](https://clawhub.ai/Yasin047/so-me-studio); the `tools.md` is auto-generated from the so-me.studio MCP catalogue and stays in sync via the regen script in the source monorepo's [`PUBLISHING.md`](https://github.com/7t1-studio/schedular-app/blob/main/apps/agent-kits/hermes-skill/PUBLISHING.md).
-
-## Other ways to integrate so-me.studio with agents
-
-| Integration | Best for |
-|---|---|
-| `npm i -g @so-me/hermes-agent` | Standalone CLI runtime for Hermes-4 models via OpenRouter / Together / vLLM / Ollama |
-| `mcp_servers:` block in `~/.hermes/config.yaml` | Hermes Agent users who prefer MCP-over-HTTP (no CLI binary needed) |
-| **`hermes skills install` (this repo)** | Hermes Agent users who want a registry-installable skill |
-| `clawhub install yasin047/so-me-studio` | Claude Desktop / Cursor users (via OpenClaw) |
-
-All four share the same so-me.studio backend and `SOMESTUDIO_API_KEY` auth.
-
-## License
-
-MIT
+Questions: support@so-me.studio · [Privacy](https://so-me.studio/privacy-policy) ·
+[Terms](https://so-me.studio/terms-and-conditions)
